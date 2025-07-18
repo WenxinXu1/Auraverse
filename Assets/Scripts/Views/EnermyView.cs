@@ -25,12 +25,13 @@ public class EnermyView : MonoBehaviour
     public void Setup(Enemy enemy)
     {
         Enemy = enemy;
+        healthText.text = enemy.Title;
         AttackPower = enemy.AttackPower;
         MaxHealth = CurrentHealth = enemy.Health;
         spriteRenderer.sprite = enemy.Image;
         SpriteIdx = enemy.SpriteIdx;
         UpdateAttackText();
-        UpdateHealthText();
+        //UpdateHealthText();
     }
 
     private void UpdateAttackText()

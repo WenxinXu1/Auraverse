@@ -33,6 +33,25 @@ public class EnemyBoardView : MonoBehaviour
         }
     }
 
+    public IEnumerator DisplaceEnemy(Enemy enemy, EnermyView enemyView)
+    {
+        if (enemyView == null)
+        {
+            yield return null;
+        }
+        else
+        {
+            EnermyViews.Remove(enemyView);
+            Transform slot = enemyView.transform.parent;
+            Tween tween = enemyView.transform.DOScale(Vector3.zero, 0.25f);
+            yield return tween.WaitForCompletion();
+            Destroy(enemyView.gameObject);
+            EnermyView new_enemyView = EnemyViewCreator.Instance.CreateEnemyView(enemy, slot.position, slot.rotation);
+            new_enemyView.transform.parent = slot;
+            EnermyViews.Add(new_enemyView);
+        }
+    }
+
     public EnermyView GetEnermyView(Enemy enemy)
     {
         return EnermyViews.Where(enermyView => enermyView.Enemy == enemy).FirstOrDefault(); 

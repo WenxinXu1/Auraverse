@@ -22,6 +22,7 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.AttachPerformer<KillEnemyAG>(KillEnemyPerformer);
         ActionSystem.AttachPerformer<NewEnemyAG>(NewEnemyPerformer);
         ActionSystem.AttachPerformer<DiscardAllEnemiesAG>(DiscardAllEnemyPerformer);
+        ActionSystem.AttachPerformer<ChangeThisEnemyAG>(ChangeThisEnemyPerformer);
         ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
         ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
     }
@@ -33,6 +34,7 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.DetachPerformer<KillEnemyAG>();
         ActionSystem.DetachPerformer<NewEnemyAG>();
         ActionSystem.DetachPerformer<DiscardAllEnemiesAG>();
+        ActionSystem.DetachPerformer<ChangeThisEnemyAG>();
         ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
         ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
 
@@ -73,6 +75,18 @@ public class EnermySystem : Singleton<EnermySystem>
         }
         //DrawCardAG drawCardAG = new(5);
         //ActionSystem.Instance.AddReaction(drawCardAG);
+    }
+
+    private IEnumerator ChangeThisEnemyPerformer(ChangeThisEnemyAG changeThisEnemyAG)
+    {
+        Enemy enemy = enemyPile[changeThisEnemyAG.MyIdx];
+        hand.Add(enemy);
+
+        Enemy enemy1 = changeThisEnemyAG.Target.Enemy;
+        hand.Remove(enemy1);
+        yield return enemyBoardView.DisplaceEnemy(enemy, changeThisEnemyAG.Target);
+
+        
     }
 
     private IEnumerator DiscardAllEnemyPerformer(DiscardAllEnemiesAG discardAllEnemiesAG)

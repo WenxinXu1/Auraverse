@@ -95,7 +95,7 @@ public class CardSystem : Singleton<CardSystem>
 
         if (playCardAG.Card.ManualTargetEffect != null)
         {
-            PerformEffectAG performEffectAG = new(playCardAG.Card.ManualTargetEffect, new() {playCardAG.ManualTarget});
+            PerformEffectAG performEffectAG = new(playCardAG.Card.ManualTargetEffect[ChangeModeButtonUI.mode], new() {playCardAG.ManualTarget});
             ActionSystem.Instance.AddReaction(performEffectAG);
         }
         

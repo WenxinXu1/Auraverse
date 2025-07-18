@@ -14,15 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Description>k__BackingField: Thoughtful
   <Count>k__BackingField: 1
-  <Image>k__BackingField: {fileID: 21300000, guid: 525e067de4b242d4d88b594a2416b3ce,
+  <Image>k__BackingField: {fileID: 21300000, guid: bd118ec11ba36f34887ee0881f1d349f,
     type: 3}
   <ManualTargetEffect>k__BackingField:
-    rid: 7634467888662315009
+  - rid: 7634468038880788485
+  - rid: 7634468038880788493
   <OtherEffects>k__BackingField: []
   references:
     version: 2
     RefIds:
-    - rid: 7634467888662315009
+    - rid: 7634468038880788485
       type: {class: MixColorEffect, ns: , asm: Assembly-CSharp}
+      data:
+        MyIdx: 5
+    - rid: 7634468038880788493
+      type: {class: ChangeColorEffect, ns: , asm: Assembly-CSharp}
       data:
         MyIdx: 5

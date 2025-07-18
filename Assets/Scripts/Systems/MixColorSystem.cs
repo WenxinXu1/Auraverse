@@ -99,7 +99,9 @@ public class MixColorSystem : MonoBehaviour
             if(target_idx != 100)
             {
                 DrawThisCardAG drawThisCardAG = new(target_idx);
+                ChangeThisEnemyAG changeThisEnemyAG = new(target_idx, target);
                 ActionSystem.Instance.AddReaction(drawThisCardAG);
+                ActionSystem.Instance.AddReaction(changeThisEnemyAG);
             }
             else
             {

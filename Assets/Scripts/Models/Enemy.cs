@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Enemy
 {
+    public string Title => data.name;
     public Sprite Image => data.Image;
 
     public float Health => data.Health;

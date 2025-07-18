@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb174bd1efec77048b50add54a9bb8e6, type: 3}
   m_Name: Indingo
   m_EditorClassIdentifier: 
-  <Image>k__BackingField: {fileID: 21300000, guid: 525e067de4b242d4d88b594a2416b3ce,
+  <Image>k__BackingField: {fileID: 21300000, guid: bd118ec11ba36f34887ee0881f1d349f,
     type: 3}
   <Health>k__BackingField: 99.9
   <AttackPower>k__BackingField: 0

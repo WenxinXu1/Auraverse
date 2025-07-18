@@ -11,7 +11,7 @@ public class Card
 
     public Sprite Image => data.Image;
 
-    public Effect ManualTargetEffect => data.ManualTargetEffect;
+    public List<Effect> ManualTargetEffect => data.ManualTargetEffect;
 
     public List<AutoTargetEffect> OtherEffects => data.OtherEffects;
 

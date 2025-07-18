@@ -36,7 +36,7 @@ public class HandView : MonoBehaviour
     private IEnumerator UpdateCardPositions(float duration)
     {
         if (cards.Count == 0) yield break;
-        float cardSpacing = 1f / 10f;
+        float cardSpacing = 1f / 7f;
         float firstCardPosition = 0.5f - (cards.Count - 1) * cardSpacing / 2;
         Spline spline = splineContainer.Spline;
         for(int i = 0; i < cards.Count; i++)
