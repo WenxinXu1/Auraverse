@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Blue
   m_EditorClassIdentifier: 
   <Description>k__BackingField: Kind
-  <Count>k__BackingField: 1
+  <Count>k__BackingField: 3
   <Image>k__BackingField: {fileID: 21300000, guid: 4c2d132ba7f9d624a81b96c9f161e161,
     type: 3}
   <ManualTargetEffect>k__BackingField:

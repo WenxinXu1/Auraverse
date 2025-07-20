@@ -5,15 +5,22 @@ using UnityEngine;
 
 public class EnermySystem : Singleton<EnermySystem>
 {
+    public int class_num = 2;
     [SerializeField] private EnemyBoardView enemyBoardView;
+    [SerializeField] private TargetBoardView targetBoardView;
 
     public List<EnermyView> Enemies => enemyBoardView.EnermyViews;
+    public List<EnermyView> Targets => targetBoardView.EnermyViews;
 
     private readonly List<Enemy> enemyPile = new();
 
     private readonly List<Enemy> discardPile = new();
 
     private readonly List<Enemy> hand = new();
+
+    private readonly List<Enemy> target = new();
+
+    private readonly List<int> target_idx = new();
 
     private void OnEnable()
     {
@@ -22,6 +29,7 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.AttachPerformer<KillEnemyAG>(KillEnemyPerformer);
         ActionSystem.AttachPerformer<NewEnemyAG>(NewEnemyPerformer);
         ActionSystem.AttachPerformer<DiscardAllEnemiesAG>(DiscardAllEnemyPerformer);
+        ActionSystem.AttachPerformer<CheckFinishAG>(CheckFinishPerformer);
         ActionSystem.AttachPerformer<ChangeThisEnemyAG>(ChangeThisEnemyPerformer);
         ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
         ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
@@ -35,6 +43,7 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.DetachPerformer<NewEnemyAG>();
         ActionSystem.DetachPerformer<DiscardAllEnemiesAG>();
         ActionSystem.DetachPerformer<ChangeThisEnemyAG>();
+        ActionSystem.DetachPerformer<CheckFinishAG>();
         ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
         ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
 
@@ -43,17 +52,43 @@ public class EnermySystem : Singleton<EnermySystem>
 
     public void Setup(List<EnermyData> enermyDatas)
     {
-        foreach(var enermyData in enermyDatas)
+        
+        if (class_num == 1)
+        {
+            target_idx.Add(7);
+            target_idx.Add(4);
+            target_idx.Add(1);
+        }
+        else if (class_num == 2)
+        {
+            Debug.Log("run");
+            target_idx.Add(5);
+            target_idx.Add(2);
+            target_idx.Add(3);
+        }
+        else if (class_num == 3)
+        {
+            target_idx.Add(0);
+            target_idx.Add(6);
+            target_idx.Add(5);
+        }
+
+        foreach (var enermyData in enermyDatas)
         {
             Enemy enemy = new(enermyData);
             enemyPile.Add(enemy);
             //Debug.Log(enemyPile.Count);
             //enemyBoardView.AddEnemy(enermyData);
         }
-        for(int i = 0; i < 3; i++)
-        {
-            StartCoroutine(DrawEnemy());
-        }
+
+        StartCoroutine(DrawTarget());
+
+        StartCoroutine(DrawEnemy());
+        
+        //for (int i = 0; i < 3; i++)
+        //{
+        //    StartCoroutine(DrawEnemy());
+        //}
     }
 
     private IEnumerator NewEnemyPerformer(NewEnemyAG newEnemyAG)
@@ -61,18 +96,9 @@ public class EnermySystem : Singleton<EnermySystem>
         //Debug.Log("run");
         int actualAmount = Mathf.Min(newEnemyAG.Amount, enemyPile.Count);
         int notDrawnAmount = newEnemyAG.Amount - actualAmount;
-        for(int i = 0; i < actualAmount; i++)
-        {
-            yield return DrawEnemy();
-        }
-        if(notDrawnAmount > 0)
-        {
-            RefillDeck();
-            for(int i = 0;i < notDrawnAmount; i++)
-            {
-                yield return DrawEnemy();
-            }
-        }
+        yield return DrawTarget();
+
+        yield return DrawEnemy();
         //DrawCardAG drawCardAG = new(5);
         //ActionSystem.Instance.AddReaction(drawCardAG);
     }
@@ -85,8 +111,11 @@ public class EnermySystem : Singleton<EnermySystem>
         Enemy enemy1 = changeThisEnemyAG.Target.Enemy;
         hand.Remove(enemy1);
         yield return enemyBoardView.DisplaceEnemy(enemy, changeThisEnemyAG.Target);
+        CheckFinishAG checkFinishAG = new();
+        ActionSystem.Instance.AddReaction(checkFinishAG);
 
-        
+
+
     }
 
     private IEnumerator DiscardAllEnemyPerformer(DiscardAllEnemiesAG discardAllEnemiesAG)
@@ -97,7 +126,13 @@ public class EnermySystem : Singleton<EnermySystem>
             EnermyView enermyView = enemyBoardView.GetEnermyView(enemy);
             yield return enemyBoardView.RemoveEnemy(enermyView);
         }
+        foreach(var enemy in target)
+        {
+            EnermyView enermyView = targetBoardView.GetTargetView(enemy);
+            yield return targetBoardView.RemoveTarget(enermyView);
+        }
         hand.Clear();
+        target.Clear();
     }
 
     private IEnumerator EnemyTurnPerformer(EnermyTurnAG enermyTurnAG)
@@ -128,6 +163,27 @@ public class EnermySystem : Singleton<EnermySystem>
         yield return enemyBoardView.RemoveEnemy(killEnemyAG.EnermyView);
     }
 
+    private IEnumerator CheckFinishPerformer(CheckFinishAG checkFinishAG)
+    {
+        bool finish = true;
+        foreach(var enemy in hand)
+        {
+            if (!target.Contains(enemy))
+            {
+                finish = false;
+            }
+        }
+        if (finish)
+        {
+            EnermyTurnAG enermyTurnAG = new();
+            ActionSystem.Instance.AddReaction(enermyTurnAG);
+        }
+        else
+        {
+            yield return null;
+        }
+    }
+
     private void EnemyTurnPreReaction(EnermyTurnAG enemyTurnAG)
     {
         DiscardAllEnemiesAG discardAllEnemiesAG = new();
@@ -140,13 +196,67 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.Instance.AddReaction(newEnemyAG);
     }
 
+    private IEnumerator DrawTarget()
+    {
+        int dff = Random.Range(0, 4);
+        Enemy enemy = enemyPile.Draw();
+        if (dff == 3)
+        {
+            for(int i = 0; i < 3; i++)
+            {
+                enemy = enemyPile[target_idx[i]];
+                target.Add(enemy);
+                targetBoardView.AddTarget(enemy);
+                yield return targetBoardView;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                if(i != dff)
+                {
+                    enemy = enemyPile[target_idx[i]];
+                }
+                else
+                {
+                    while (target_idx.Contains(enemy.SpriteIdx))
+                    {
+                        enemy = enemyPile.Draw();
+                    }
+                }
+                target.Add(enemy);
+                targetBoardView.AddTarget(enemy);
+                yield return targetBoardView;
+            }
+        }
+
+    }
+
 
     private IEnumerator DrawEnemy()
     {
+        int dif = Random.Range(0, 3);
+        Debug.Log(dif);
         Enemy enemy = enemyPile.Draw();
-        hand.Add(enemy);
-        enemyBoardView.AddEnemy(enemy);
-        yield return enemyBoardView;
+        for (int i = 0; i < 3; i++)
+        {
+            if(i != dif)
+            {
+                enemy = target[i];
+            }
+            else
+            {
+                while(target.Contains(enemy) || target_idx.Contains(enemy.SpriteIdx))
+                {
+                    enemy = enemyPile.Draw();
+                }
+            }
+            
+            hand.Add(enemy);
+            enemyBoardView.AddEnemy(enemy);
+            yield return enemyBoardView;
+        }
 
     }
 

@@ -65,6 +65,13 @@ public class MixColorSystem : MonoBehaviour
                             target_idx = 3; break;
                     }
                     break;
+                case 3:
+                    switch (sprite_idx)
+                    {
+                        case 5:
+                            target_idx = 2; break;
+                    }
+                    break;
                 case 4:
                     switch (sprite_idx)
                     {
@@ -72,6 +79,8 @@ public class MixColorSystem : MonoBehaviour
                             target_idx = 7; break;
                         case 2:
                             target_idx = 5; break;
+                        case 6:
+                            target_idx = 0; break;
                     }
                     break;
                 case 5:
@@ -79,6 +88,17 @@ public class MixColorSystem : MonoBehaviour
                     {
                         case 1:
                             target_idx = 3; break;
+                        case 3:
+                            target_idx = 2; break;
+                    }
+                    break;
+                case 6:
+                    switch(sprite_idx)
+                    {
+                        case 4:
+                            target_idx = 0; break;
+                        case 7:
+                            target_idx = 1; break;
                     }
                     break;
                 case 7:
@@ -88,6 +108,8 @@ public class MixColorSystem : MonoBehaviour
                             target_idx = 6; break;
                         case 2:
                             target_idx = 3; break;
+                        case 6:
+                            target_idx = 1; break;
                     }
                     break;
 

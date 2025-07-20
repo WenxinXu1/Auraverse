@@ -8,7 +8,7 @@ public class CardSetupSystem : MonoBehaviour
     void Start()
     {
         CardSystem.Instance.Setup(deckData);
-        DrawCardAG drawCardAG = new(5);
+        DrawCardAG drawCardAG = new(7);
         ActionSystem.Instance.Perform(drawCardAG);
     }
 
