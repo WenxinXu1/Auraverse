@@ -5,7 +5,7 @@ using UnityEngine;
 public static class MouseUtil
 {
     private static Camera camera = Camera.main;
-    public static Vector3 GetMousePositionInWorldSpace(float zValue = 0f)
+    public static Vector3 GetMousePositionInWorldSpace(float zValue = -2.1f)
     {
         Plane dragPlane = new(camera.transform.forward, new Vector3(0, 0, zValue));
         Ray ray = camera.ScreenPointToRay(Input.mousePosition);

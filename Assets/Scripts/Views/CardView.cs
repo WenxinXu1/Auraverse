@@ -43,7 +43,7 @@ public class CardView : MonoBehaviour
     {
         if(!Interactions.Instance.PlayerCanHover()) return;
         wrapper.SetActive(false);
-        Vector3 pos = new(transform.position.x, -5, 0);
+        Vector3 pos = new(transform.position.x, -9f, 0);
         CardViewHoverSystem.Instance.Show(Card, pos);
     }
 
@@ -69,7 +69,7 @@ public class CardView : MonoBehaviour
             dragStartPosition = transform.position;
             dragStartRotation = transform.rotation;
             transform.rotation = Quaternion.Euler(0, 0, 0);
-            transform.position = MouseUtil.GetMousePositionInWorldSpace(-1);
+            transform.position = MouseUtil.GetMousePositionInWorldSpace();
         }
         
 
@@ -79,7 +79,7 @@ public class CardView : MonoBehaviour
     {
         if (!Interactions.Instance.PlayerCanInteract()) return;
         if (Card.ManualTargetEffect != null) return;
-        transform.position = MouseUtil.GetMousePositionInWorldSpace(-1);
+        transform.position = MouseUtil.GetMousePositionInWorldSpace();
     }
 
     private void OnMouseUp()
@@ -87,7 +87,7 @@ public class CardView : MonoBehaviour
         if (!Interactions.Instance.PlayerCanInteract()) return;
         if(Card.ManualTargetEffect != null)
         {
-            EnermyView target = ManualTargetSystem.Instance.EndTargeting(MouseUtil.GetMousePositionInWorldSpace(-1));
+            EnermyView target = ManualTargetSystem.Instance.EndTargeting(MouseUtil.GetMousePositionInWorldSpace(-2.2f));
             if (target != null)
             {
                 PlayCardAG playCardAG = new(Card, target);

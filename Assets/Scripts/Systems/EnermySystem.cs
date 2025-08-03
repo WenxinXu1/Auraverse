@@ -31,8 +31,9 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.AttachPerformer<DiscardAllEnemiesAG>(DiscardAllEnemyPerformer);
         ActionSystem.AttachPerformer<CheckFinishAG>(CheckFinishPerformer);
         ActionSystem.AttachPerformer<ChangeThisEnemyAG>(ChangeThisEnemyPerformer);
-        ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
-        ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
+
+        //ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
+        //ActionSystem.SubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
     }
 
     private void OnDisable()
@@ -44,8 +45,9 @@ public class EnermySystem : Singleton<EnermySystem>
         ActionSystem.DetachPerformer<DiscardAllEnemiesAG>();
         ActionSystem.DetachPerformer<ChangeThisEnemyAG>();
         ActionSystem.DetachPerformer<CheckFinishAG>();
-        ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
-        ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
+
+        //ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPreReaction, ReactionTiming.PRE);
+        //ActionSystem.UnsubscribeReaction<EnermyTurnAG>(EnemyTurnPostReaction, ReactionTiming.POST);
 
 
     }
@@ -61,7 +63,6 @@ public class EnermySystem : Singleton<EnermySystem>
         }
         else if (class_num == 2)
         {
-            Debug.Log("run");
             target_idx.Add(5);
             target_idx.Add(2);
             target_idx.Add(3);
@@ -133,6 +134,11 @@ public class EnermySystem : Singleton<EnermySystem>
         }
         hand.Clear();
         target.Clear();
+        RenewTextAG renewTextAG = new();
+        ActionSystem.Instance.AddReaction(renewTextAG);
+        TurnManageSystem.studentCount -= 1;
+        RenewTurnAG renewTurnAG = new();
+        ActionSystem.Instance.AddReaction(renewTurnAG);
     }
 
     private IEnumerator EnemyTurnPerformer(EnermyTurnAG enermyTurnAG)
@@ -145,6 +151,10 @@ public class EnermySystem : Singleton<EnermySystem>
             AttackHeroAG attackHeroAG = new(enemy);
             //ActionSystem.Instance.AddReaction(attackHeroAG);
         }
+        DiscardAllEnemiesAG discardAllEnemiesAG = new();
+        ActionSystem.Instance.AddReaction(discardAllEnemiesAG);
+        NewEnemyAG newEnemyAG = new(3);
+        ActionSystem.Instance.AddReaction(newEnemyAG);
         yield return null;
     }
 
@@ -166,17 +176,23 @@ public class EnermySystem : Singleton<EnermySystem>
     private IEnumerator CheckFinishPerformer(CheckFinishAG checkFinishAG)
     {
         bool finish = true;
-        foreach(var enemy in hand)
+        foreach(var enemy in target)
         {
-            if (!target.Contains(enemy))
+            if (!hand.Contains(enemy))
             {
                 finish = false;
             }
         }
         if (finish)
         {
+            HealthSystem.money += 200;
+            HealthSystem.grade += 100;
+            RenewTextAG renewTextAG = new();
+            ActionSystem.Instance.AddReaction(renewTextAG);
             EnermyTurnAG enermyTurnAG = new();
             ActionSystem.Instance.AddReaction(enermyTurnAG);
+
+
         }
         else
         {
@@ -184,18 +200,13 @@ public class EnermySystem : Singleton<EnermySystem>
         }
     }
 
-    private void EnemyTurnPreReaction(EnermyTurnAG enemyTurnAG)
-    {
-        DiscardAllEnemiesAG discardAllEnemiesAG = new();
-        ActionSystem.Instance.AddReaction(discardAllEnemiesAG);
-    }
-
+    /*
     private void EnemyTurnPostReaction(EnermyTurnAG enemyTurnAG)
     {
         NewEnemyAG newEnemyAG = new(3);
         ActionSystem.Instance.AddReaction(newEnemyAG);
     }
-
+    */
     private IEnumerator DrawTarget()
     {
         int dff = Random.Range(0, 4);

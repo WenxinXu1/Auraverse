@@ -13,11 +13,18 @@ public class CardSystem : Singleton<CardSystem>
 
     [SerializeField] private Transform discardPilePoint;
 
+    [SerializeField] private List<GameObject> pollutionIcon;
+
     private readonly List<Card> drawPile = new();
 
     private readonly List<Card> discardPile = new();
 
     private readonly List<Card> hand = new();
+
+    private readonly List<Card> initHand = new();
+
+    private int totalCount = 30;
+    int newCount = 0;
 
     private void OnEnable()
     {
@@ -56,6 +63,15 @@ public class CardSystem : Singleton<CardSystem>
         int notDrawnAmount = drawCardAG.Amount - actualAmount;
         for(int i = 0; i < actualAmount; i++)
         {
+            if(i == actualAmount - 1)
+            {
+                newCount = totalCount;
+            }
+            else
+            {
+                newCount = UnityEngine.Random.Range(1, (int)(totalCount / 3 * 2));
+            }
+            totalCount -= newCount;
             yield return DrawCard();
         }
         if(notDrawnAmount > 0)
@@ -107,6 +123,8 @@ public class CardSystem : Singleton<CardSystem>
             ActionSystem.Instance.AddReaction(performEffectAG);
         }
 
+        yield return null;
+
         
     }
 
@@ -129,24 +147,89 @@ public class CardSystem : Singleton<CardSystem>
     {
         Card card = drawPile.Draw();
         int index = hand.IndexOf(card);
+
+        while (index != -1)
+        {
+            card = drawPile.Draw();
+            index = hand.IndexOf(card);
+        }
         if (card.Count == 0)
         {
             card.Count = 1;
         }
         if (index == -1)
         {
+            card.Count = newCount;
             hand.Add(card);
+            initHand.Add(card);
             CardView cardView = CardViewCreator.Instance.CreateCardView(card, drawPilePoint.position, drawPilePoint.rotation);
             yield return handView.AddCard(cardView);
         }
-        else
-        {
-            hand[index].Count += 1;
-            int new_count = hand[index].Count;
-            CardView cardView = handView.GetCardView(hand[index]);
-            cardView.RenewCount(new_count);
-        }
+        //else
+        //{
+        //    hand[index].Count += 1;
+        //    int new_count = hand[index].Count;
+        //    CardView cardView = handView.GetCardView(hand[index]);
+        //    cardView.RenewCount(new_count);
+        //}
 
+    }
+
+    public IEnumerator ShowHand()
+    {
+        foreach(Card card in hand)
+        {
+            CardView cardView = CardViewCreator.Instance.CreateCardView(card, drawPilePoint.position, drawPilePoint.rotation);
+            yield return handView.AddCard(cardView);
+        }
+    }
+
+    public IEnumerator ShowFinalCard()
+    {
+        int i = 0;
+        foreach(Card card in hand)
+        {
+            CardView cardView = CardViewCreator.Instance.ShowEndCardView(card, i);
+            i++;
+            yield return handView.AddCard(cardView);
+        }
+    }
+
+    public IEnumerator CountDiversity()
+    {
+        int totalNum = 0;
+        int targetNum = 0;
+        foreach(Card card in hand)
+        {
+            totalNum += card.Count;
+            foreach (Card card1 in initHand)
+            {
+                if(card.Image == card1.Image)
+                {
+                    targetNum += card1.Count;
+                    break;
+                }
+            }
+        }
+        TurnManageSystem.diversity = (targetNum / totalNum) * 100;
+        yield return null;
+    }
+
+    public IEnumerator DetectPollution()
+    {
+        int count = 0;
+        foreach(Card card in hand)
+        {
+            if (!initHand.Contains(card))
+            {
+                count++;
+            }
+        }
+        for (int i = 0; i < count; i++)
+        {
+            pollutionIcon[i].SetActive(true);
+        }
+        yield return null;
     }
 
     private IEnumerator DrawThisCard(int idx)
@@ -170,6 +253,7 @@ public class CardSystem : Singleton<CardSystem>
             CardView cardView = handView.GetCardView(hand[index]);
             cardView.RenewCount(new_count);
         }
+        yield return DetectPollution();
         //hand.Add(card);
         //CardView cardView = CardViewCreator.Instance.CreateCardView(card, drawPilePoint.position, drawPilePoint.rotation);
         //yield return handView.AddCard(cardView);

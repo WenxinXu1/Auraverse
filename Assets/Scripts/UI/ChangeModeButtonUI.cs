@@ -14,14 +14,28 @@ public class ChangeModeButtonUI : MonoBehaviour
 
     public void OnClick()
     {
-        if (mode == 0)
+        if (TurnManageSystem.state == 0)
         {
-            mode = 1;
+            if (mode == 0)
+            {
+                mode = 1;
+            }
+            else
+            {
+                mode = 0;
+            }
         }
         else
         {
-            mode = 0;
+            if(HealthSystem.money >= 200)
+            {
+                HealthSystem.money -= 200;
+                HealthSystem.mode_amount += 1;
+                RenewTextAG renewTextAG = new();
+                ActionSystem.Instance.Perform(renewTextAG);
+            }
         }
-        Debug.Log(mode);
+
+        
     }
 }

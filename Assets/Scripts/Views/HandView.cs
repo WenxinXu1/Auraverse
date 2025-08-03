@@ -9,12 +9,29 @@ public class HandView : MonoBehaviour
 {
 
     [SerializeField] private SplineContainer splineContainer;
+    [SerializeField] private SplineContainer splineContainer1;
+    [SerializeField] private SplineContainer splineContainer2;
+    [SerializeField] private SplineContainer splineContainer3;
 
     private readonly List<CardView> cards = new();
+    private readonly List<CardView> cards1 = new();
+    private readonly List<CardView> endCard = new();
 
     public IEnumerator AddCard(CardView cardView)
     {
-        cards.Add(cardView);
+        if(TurnManageSystem.state == 0)
+        {
+            cards.Add(cardView);
+        }
+        else if(TurnManageSystem.state == -1)
+        {
+            cards1.Add(cardView);
+        }
+        else
+        {
+            endCard.Add(cardView);
+        }
+
         yield return UpdateCardPositions(0.15f);
     }
 
@@ -35,20 +52,41 @@ public class HandView : MonoBehaviour
 
     private IEnumerator UpdateCardPositions(float duration)
     {
-        if (cards.Count == 0) yield break;
-        float cardSpacing = 1f / 7f;
-        float firstCardPosition = 0.5f - (cards.Count - 1) * cardSpacing / 2;
-        Spline spline = splineContainer.Spline;
-        for(int i = 0; i < cards.Count; i++)
+        if(TurnManageSystem.state == 0)
         {
-            float p = firstCardPosition + i * cardSpacing;
-            Vector3 splinePosition = spline.EvaluatePosition(p);
-            Vector3 forward = spline.EvaluateTangent(p);
-            Vector3 up = spline.EvaluateUpVector(p);
-            Quaternion rotation = Quaternion.LookRotation(Vector3.Cross(-up, forward).normalized , up);
-            cards[i].transform.DOMove(splinePosition + transform.position + 0.01f * i * Vector3.back, duration);
-            cards[i].transform.DORotate(rotation.eulerAngles, duration);
+            if (cards.Count == 0) yield break;
+            float cardSpacing = 1f / 7f;
+            float firstCardPosition = 0.5f - (cards.Count - 1)* cardSpacing / 2;
+            Spline spline = splineContainer.Spline;
+            for (int i = 0; i < cards.Count; i++)
+            {
+                float p = firstCardPosition + i * cardSpacing;
+                Vector3 splinePosition = spline.EvaluatePosition(p);
+                Vector3 forward = spline.EvaluateTangent(p);
+                Vector3 up = spline.EvaluateUpVector(p);
+                Quaternion rotation = Quaternion.LookRotation(Vector3.Cross(-up, forward).normalized, up);
+                cards[i].transform.DOMove(splinePosition + transform.position + 0.01f * i * Vector3.back, duration);
+                cards[i].transform.DORotate(rotation.eulerAngles, duration);
+            }
         }
+        else if(TurnManageSystem.state == -1)
+        {
+            if (cards1.Count == 0) yield break;
+            float cardSpacing = 1f / 5f;
+            float firstCardPosition = 0.5f - (cards1.Count - 1) * cardSpacing / 2;
+            Spline spline = splineContainer1.Spline;
+            for (int i = 0; i < cards1.Count; i++)
+            {
+                float p = firstCardPosition + i * cardSpacing;
+                Vector3 splinePosition = spline.EvaluatePosition(p);
+                Vector3 forward = spline.EvaluateTangent(p);
+                Vector3 up = spline.EvaluateUpVector(p);
+                Quaternion rotation = Quaternion.LookRotation(Vector3.Cross(-up, forward).normalized, up);
+                cards1[i].transform.DOMove(splinePosition + transform.position + 0.01f * i * Vector3.back, duration);
+                cards1[i].transform.DORotate(rotation.eulerAngles, duration);
+            }
+        }
+
         yield return new WaitForSeconds(duration);
         
     }
