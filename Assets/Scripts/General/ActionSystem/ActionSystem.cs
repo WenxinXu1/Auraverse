@@ -16,6 +16,7 @@ public class ActionSystem : Singleton<ActionSystem>
 
     private static Dictionary<Type, Func<GameAction, IEnumerator>> performers = new();
 
+
     public void Perform(GameAction action, System.Action OnperformFinished = null)
     {
         if(IsPerforming) return;

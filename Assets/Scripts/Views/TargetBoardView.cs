@@ -12,6 +12,7 @@ public class TargetBoardView : MonoBehaviour
 
     public void AddTarget(Enemy enemy)
     {
+        
         Transform slot = slots[EnermyViews.Count];
         EnermyView enermyView = EnemyViewCreator.Instance.CreateEnemyView(enemy, slot.position, slot.rotation);
         enermyView.transform.parent = slot;
@@ -26,10 +27,12 @@ public class TargetBoardView : MonoBehaviour
         }
         else
         {
+            
             EnermyViews.Remove(enemyView);
             Tween tween = enemyView.transform.DOScale(Vector3.zero, 0.25f);
             yield return tween.WaitForCompletion();
             Destroy(enemyView.gameObject);
+
         }
     }
 

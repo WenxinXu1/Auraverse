@@ -124,6 +124,11 @@ public class MixColorSystem : MonoBehaviour
                 ChangeThisEnemyAG changeThisEnemyAG = new(target_idx, target);
                 ActionSystem.Instance.AddReaction(drawThisCardAG);
                 ActionSystem.Instance.AddReaction(changeThisEnemyAG);
+                HealthSystem.stamina -= 1;
+                HealthSystem.stress += 1;
+                RenewTextAG renewTextAG = new();
+                ActionSystem.Instance.AddReaction(renewTextAG);
+
             }
             else
             {

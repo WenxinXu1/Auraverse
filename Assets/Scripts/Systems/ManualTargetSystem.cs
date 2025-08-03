@@ -17,7 +17,7 @@ public class ManualTargetSystem : Singleton<ManualTargetSystem>
     public EnermyView EndTargeting(Vector3 endPosition)
     {
         arrorView.gameObject.SetActive(false);
-        if(Physics.Raycast(endPosition, Vector3.forward, out RaycastHit hit, 1000f, targetLayerMask)
+        if (Physics.Raycast(endPosition, Vector3.forward, out RaycastHit hit, 1000f, targetLayerMask)
             && hit.collider != null
             && hit.transform.TryGetComponent(out EnermyView enermyView)
             )
