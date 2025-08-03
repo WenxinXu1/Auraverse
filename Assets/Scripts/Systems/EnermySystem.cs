@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class EnermySystem : Singleton<EnermySystem>
 {
-    public int class_num = 2;
     [SerializeField] private EnemyBoardView enemyBoardView;
     [SerializeField] private TargetBoardView targetBoardView;
 
@@ -21,6 +20,13 @@ public class EnermySystem : Singleton<EnermySystem>
     private readonly List<Enemy> target = new();
 
     private readonly List<int> target_idx = new();
+
+    private int class_num = 1;
+
+    private void Start()
+    {
+        class_num = GameData.classValue;
+    }
 
     private void OnEnable()
     {

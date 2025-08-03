@@ -8,5 +8,6 @@ public class ExitButtonUI : MonoBehaviour
     public void OnClick()
     {
         Debug.Log("Exit");
+        //Application.Quit();
     }
 }
