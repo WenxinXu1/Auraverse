@@ -2,9 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HealthSystem : MonoBehaviour
 {
+    [SerializeField] private List<GameObject> stressLoader;
+    [SerializeField] private List<GameObject> staminaLoader;
+    public Sprite highlight;
+    public Sprite normal;
+
     public SpriteRenderer targetSprite;
 
     public static int stamina = 20;
@@ -60,6 +66,8 @@ public class HealthSystem : MonoBehaviour
             TurnManageSystem.turnNumber = 4;
 
         }
+
+        
     }
 
     private void OnEnable()
@@ -86,6 +94,40 @@ public class HealthSystem : MonoBehaviour
         meditation_text1.text = meditation_amount.ToString();
         mode_text1.text = mode_amount.ToString();
 
+
+        int idx = stress / 2;
+        for (int i = 0; i < idx; i++)
+        {
+            ChangeSprite(highlight, stressLoader[i]);
+        }
+        for (int i = 9; i >= idx; i--)
+        {
+            ChangeSprite(normal, stressLoader[i]);
+        }
+
+
+        int idx1 = stamina / 2;
+        for (int i = 9; i >= idx1; i--)
+        {
+            ChangeSprite(normal, staminaLoader[i]);
+        }
+        for (int i = 0; i < idx1; i++)
+        {
+            ChangeSprite(highlight, staminaLoader[i]);
+        }
+ 
+
         yield return null;
+    }
+
+    public void ChangeSprite(Sprite exSprite, GameObject gameObject)
+    {
+
+        SpriteRenderer b = gameObject.GetComponent<SpriteRenderer>();
+
+        if (exSprite != null)
+        {
+            b.sprite = exSprite;
+        }
     }
 }

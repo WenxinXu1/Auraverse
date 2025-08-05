@@ -26,7 +26,11 @@ public class CameraMovement : MonoBehaviour
     {
         if(GameManager.state >= 5)
         {
-            HandleMouseLook();
+            if (GameManager.camerafix != 1)
+            {
+                HandleMouseLook();
+            }
+           
             HandleMovement();
         }
         
