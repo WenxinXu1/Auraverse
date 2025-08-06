@@ -12,6 +12,7 @@ TagManager:
   - Indigo
   - Orange
   - White
+  - target
   layers:
   - Default
   - TransparentFX

@@ -45,11 +45,11 @@ public class HealthSystem : MonoBehaviour
     private void Update()
     {
         Color color = targetSprite.color;
-        if (stress > 10)
+        if ((stress >= 10 && stress < 15) || (stamina <= 10  && stamina > 5))
         {
             color.a = 0.2f;
         }
-        else if(stress > 15)
+        else if(stress >= 15 || stamina <= 5)
         {
             color.a = 1f;
         }
@@ -57,6 +57,7 @@ public class HealthSystem : MonoBehaviour
         {
             color.a = 0f;
         }
+
         targetSprite.color = color;
 
         if(stress == 20 || stamina == 0)

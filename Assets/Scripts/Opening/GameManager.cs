@@ -50,6 +50,11 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyUp(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
+
         if (state == 0)
         {
             if(Input.GetMouseButtonDown(0))

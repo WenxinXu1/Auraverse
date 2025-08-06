@@ -19,9 +19,9 @@ public class CardSystem : Singleton<CardSystem>
 
     private readonly List<Card> discardPile = new();
 
-    private static readonly List<Card> hand = new();
+    private readonly List<Card> hand = new();
 
-    private static readonly List<Card> initHand = new();
+    private readonly List<Card> initHand = new();
 
     private int totalCount = 30;
     int newCount = 0;
@@ -195,7 +195,7 @@ public class CardSystem : Singleton<CardSystem>
         }
     }
 
-    public static int CountDiversity()
+    public IEnumerator CountDiversity()
     {
         double totalNum = 0;
         double targetNum = 0;
@@ -211,11 +211,9 @@ public class CardSystem : Singleton<CardSystem>
                 }
             }
         }
-        Debug.Log(targetNum + " target");
-        Debug.Log(totalNum + " target");
-        double diversity = targetNum / totalNum * 100;
-        Debug.Log(diversity + "diversity");
-        return ((int)diversity);
+        double div = targetNum / totalNum * 100;
+        TurnManageSystem.diversity = (int)div;
+        yield return null;
     }
 
     public IEnumerator DetectPollution()

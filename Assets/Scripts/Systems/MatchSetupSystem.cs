@@ -9,7 +9,6 @@ public class MatchSetupSystem : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("Setup");
         EnermySystem.Instance.Setup(enermyDatas);
         //NewEnemyAG newEnemyAG = new(3);   
         //ActionSystem.Instance.Perform(newEnemyAG);

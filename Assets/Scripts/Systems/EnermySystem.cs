@@ -21,6 +21,8 @@ public class EnermySystem : Singleton<EnermySystem>
 
     private readonly List<int> target_idx = new();
 
+    private readonly List<int> current_target = new();
+
     private int class_num = 1;
 
     private void Start()
@@ -223,6 +225,7 @@ public class EnermySystem : Singleton<EnermySystem>
             {
                 enemy = enemyPile[target_idx[i]];
                 target.Add(enemy);
+                current_target.Add(enemy.SpriteIdx);
                 targetBoardView.AddTarget(enemy);
                 yield return targetBoardView;
             }
@@ -243,6 +246,7 @@ public class EnermySystem : Singleton<EnermySystem>
                     }
                 }
                 target.Add(enemy);
+                current_target.Add(enemy.SpriteIdx);
                 targetBoardView.AddTarget(enemy);
                 yield return targetBoardView;
             }
@@ -254,7 +258,6 @@ public class EnermySystem : Singleton<EnermySystem>
     private IEnumerator DrawEnemy()
     {
         int dif = Random.Range(0, 3);
-        Debug.Log(dif);
         Enemy enemy = enemyPile.Draw();
         for (int i = 0; i < 3; i++)
         {
@@ -264,7 +267,7 @@ public class EnermySystem : Singleton<EnermySystem>
             }
             else
             {
-                while(target.Contains(enemy) || target_idx.Contains(enemy.SpriteIdx))
+                while(target.Contains(enemy) || target_idx.Contains(enemy.SpriteIdx) || current_target.Contains(enemy.SpriteIdx))
                 {
                     enemy = enemyPile.Draw();
                 }

@@ -7,7 +7,6 @@ public class GameButton : MonoBehaviour
 {
     public void OnClick()
     {
-        Debug.Log("GameStart!");
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 }

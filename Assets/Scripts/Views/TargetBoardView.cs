@@ -16,6 +16,7 @@ public class TargetBoardView : MonoBehaviour
         Transform slot = slots[EnermyViews.Count];
         EnermyView enermyView = EnemyViewCreator.Instance.CreateEnemyView(enemy, slot.position, slot.rotation);
         enermyView.transform.parent = slot;
+        enermyView.gameObject.layer = 4;
         EnermyViews.Add(enermyView);
     }
 

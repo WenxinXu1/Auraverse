@@ -55,9 +55,13 @@ public class TurnManageSystem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(Input.GetKeyUp(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
 
-        if(studentCount == 0)
+
+        if (studentCount == 0)
         {
             turnNumber++;
             if(turnNumber == 2) studentCount = 10;
@@ -81,14 +85,28 @@ public class TurnManageSystem : MonoBehaviour
         {
             isGameover=true;
             state = 2;
-            diversity = CardSystem.CountDiversity();
+            StartCoroutine(cardSystem.CountDiversity());
             GameUI.SetActive(false);
             GameView.SetActive(false);
             EndView0.SetActive(true);
             EndUI0.SetActive(true);
-            performance_text.text = (HealthSystem.grade / 3000) * 100 + "%";
-            stress_text.text = HealthSystem.stress.ToString();
-            statima_text.text = HealthSystem.stamina.ToString();
+            performance_text.text = (int)((HealthSystem.grade / 3000.0f) * 100 )+ "%";
+            if (HealthSystem.stress <= 20)
+            {
+                stress_text.text = HealthSystem.stress.ToString();
+            }
+            else
+            {
+                stress_text.text = "20";
+            }
+            if(HealthSystem.stamina >= 0)
+            {
+                statima_text.text = HealthSystem.stamina.ToString();
+            }
+            else
+            {
+                statima_text.text = "0";
+            }
             satisfaction_text.text = diversity + "%";
             score_text.text = HealthSystem.grade.ToString();
             StartCoroutine(Wait());
