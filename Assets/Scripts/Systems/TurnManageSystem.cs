@@ -18,6 +18,13 @@ public class TurnManageSystem : MonoBehaviour
     public TMP_Text turn_text;
     public TMP_Text diversity_text;
     public TMP_Text pollute_text;
+    public TMP_Text performance_text;
+    public TMP_Text statima_text;
+    public TMP_Text stress_text;
+    public TMP_Text satisfaction_text;
+    public TMP_Text score_text;
+    public TMP_Text origin_text;
+
     public GameObject GameUI;
     public GameObject MidUI;
     public GameObject GameView;
@@ -29,7 +36,11 @@ public class TurnManageSystem : MonoBehaviour
     public GameObject EndView;
     public GameObject EndUI;
 
+    public GameObject EndView0;
+    public GameObject EndUI0;
+
     public static int turnNumber = 1;
+    private bool isGameover = false;
 
     // Start is called before the first frame update
     void Start()
@@ -37,6 +48,7 @@ public class TurnManageSystem : MonoBehaviour
         studentCount = 5;
         state = -1;
         turnNumber = 1;
+        isGameover = false;
         StartCoroutine(WaitForDetection());
     }
 
@@ -65,18 +77,22 @@ public class TurnManageSystem : MonoBehaviour
             GameView.SetActive(true);
         }
 
-        if(turnNumber == 4)
+        if((turnNumber == 4 || HealthSystem.stress >= 20 || HealthSystem.stamina <= 0) && !isGameover)
         {
-            turnNumber++;
+            isGameover=true;
             state = 2;
-            StartCoroutine(cardSystem.CountDiversity());
+            diversity = CardSystem.CountDiversity();
             GameUI.SetActive(false);
             GameView.SetActive(false);
-            EndView.SetActive(true);
-            EndUI.SetActive(true);
-            diversity_text.text = diversity + "%";
-            pollute_text.text = (100 - diversity) + "%";
-            StartCoroutine(cardSystem.ShowFinalCard());
+            EndView0.SetActive(true);
+            EndUI0.SetActive(true);
+            performance_text.text = (HealthSystem.grade / 3000) * 100 + "%";
+            stress_text.text = HealthSystem.stress.ToString();
+            statima_text.text = HealthSystem.stamina.ToString();
+            satisfaction_text.text = diversity + "%";
+            score_text.text = HealthSystem.grade.ToString();
+            StartCoroutine(Wait());
+
         }
 
     }
@@ -113,5 +129,19 @@ public class TurnManageSystem : MonoBehaviour
         FixedUI.SetActive(true);
         Topbar.SetActive(true);
         yield return cardSystem.ShowHand();
+    }
+
+    private IEnumerator Wait()
+    {
+        yield return new WaitForSeconds(5f);
+        EndUI0.SetActive(false);
+        EndView0.SetActive(false);
+        EndView.SetActive(true);
+        EndUI.SetActive(true);
+        diversity_text.text = diversity + "%";
+        pollute_text.text = (100 - diversity) + "%";
+        origin_text.text = diversity + "%";
+        yield return cardSystem.ShowFinalCard();
+
     }
 }

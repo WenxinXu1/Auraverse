@@ -7,12 +7,15 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static int state = 0;
+    public static int camerafix = 0;
 
     public GameObject GeneralUI;
     public GameObject OpenUI;
     public GameObject CharacterUI;
     public GameObject ClassUI;
     public GameObject ConfirmUI;
+    public GameObject ConfirmUI2;
+    public GameObject ConfirmUI3;
     public GameObject TeachButton;
     public GameObject TeachUI;
     public GameObject GameButton;
@@ -65,12 +68,25 @@ public class GameManager : MonoBehaviour
         {
             ClassUI.SetActive(false);
             GeneralUI.SetActive(false);
-            ConfirmUI.SetActive(true);
+            if(GameData.classValue == 1)
+            {
+                ConfirmUI.SetActive(true);
+            }
+            else if(GameData.classValue == 2)
+            {
+                ConfirmUI2.SetActive(true);
+            }
+            else
+            {
+                ConfirmUI3.SetActive(true);
+            }
 
         }
         if(state == 4)
         {
             ConfirmUI.SetActive(false);
+            ConfirmUI2.SetActive(false);
+            ConfirmUI3.SetActive(false);
             TeachReminder.SetActive(true);
             state = 5;
         }
@@ -81,11 +97,13 @@ public class GameManager : MonoBehaviour
             {
                 TeachReminder.SetActive(false);
                 TeachUI.SetActive(true);
+                camerafix = 1;
             }
             else
             {
                 TeachReminder.SetActive(true);
                 TeachUI.SetActive(false);
+                camerafix = 0;
             }
 
         }
@@ -114,10 +132,12 @@ public class GameManager : MonoBehaviour
             if(distance1 < 10f)
             {
                 GameButton.SetActive(true);
+                camerafix = 1;
             }
             else
             {
                 GameButton.SetActive(false);
+                camerafix = 0;
             }
 
         }
