@@ -29,9 +29,11 @@ public class CameraMovement : MonoBehaviour
             if (GameManager.camerafix != 1)
             {
                 HandleMouseLook();
+                Cursor.lockState = CursorLockMode.Locked;
             }
            
             HandleMovement();
+            //Cursor.lockState = CursorLockMode.Confined;
         }
         
     }

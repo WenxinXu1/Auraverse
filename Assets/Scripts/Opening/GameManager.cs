@@ -103,6 +103,7 @@ public class GameManager : MonoBehaviour
                 TeachReminder.SetActive(false);
                 TeachUI.SetActive(true);
                 camerafix = 1;
+                Cursor.lockState = CursorLockMode.None;
             }
             else
             {
@@ -138,6 +139,7 @@ public class GameManager : MonoBehaviour
             {
                 GameButton.SetActive(true);
                 camerafix = 1;
+                Cursor.lockState = CursorLockMode.None;
             }
             else
             {
