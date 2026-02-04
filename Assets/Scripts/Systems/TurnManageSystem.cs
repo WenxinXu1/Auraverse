@@ -59,7 +59,6 @@ public class TurnManageSystem : MonoBehaviour
             Application.Quit();
         }
 
-
         if (studentCount == 0)
         {
             turnNumber++;

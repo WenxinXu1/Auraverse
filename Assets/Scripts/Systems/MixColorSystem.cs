@@ -24,7 +24,6 @@ public class MixColorSystem : MonoBehaviour
 
             //select target idx
             int target_idx = 100;
-
             
             switch (my_idx)
             {
